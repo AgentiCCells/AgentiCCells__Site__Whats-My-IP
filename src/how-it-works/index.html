@@ -22,14 +22,14 @@
 <p>When your browser connects to a server, the server sees the address the connection arrives from. That is your public address (or your provider's shared one, or a VPN's). The page itself runs inside your browser and has no standard way to read that address. So to show it, a page must ask a server that reads it and sends it back.</p>
 <p>This site is served by GitHub Pages, which publishes static HTML, CSS and JavaScript files and runs no server-side code of ours, so it cannot echo the address itself.</p>
 <p class="src">Source: GitHub Docs, "What is GitHub Pages?". <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">docs.github.com</a></p>
-<p> The choice between a public echo service and our own small endpoint is set out in <a href="https://github.com/AgentiCCells/AgentiCCells__Site__Whats-My-IP/blob/dev/docs/ip-lookup-options.md">the options paper</a> and waits for a decision.</p>
+<p>The choice between a public echo service and our own small endpoint is set out in <a href="https://github.com/AgentiCCells/AgentiCCells__Site__Whats-My-IP/blob/dev/docs/ip-lookup-options.md">the options paper</a> and waits for a decision.</p>
 
 <h2>Your network or provider</h2>
 <p>Blocks of addresses are handed out by five regional internet registries (AFRINIC, APNIC, ARIN, LACNIC and RIPE NCC) to providers and other organisations. Networks that route traffic on the internet are identified by an autonomous system number (ASN). Looking up which ASN announces your address, and who holds it, names your provider.</p>
 <p class="src">Sources: RFC 7020, The Internet Numbers Registry System. <a href="https://www.rfc-editor.org/rfc/rfc7020">rfc-editor.org/rfc/rfc7020</a>. RFC 1930, Guidelines for creation, selection, and registration of an Autonomous System. <a href="https://www.rfc-editor.org/rfc/rfc1930">rfc-editor.org/rfc/rfc1930</a></p>
 
 <h2>What a lookup would send</h2>
-<p>If a lookup is switched on later, your browser would connect to the chosen service. That service would see your IP address and your browser's user agent. Unless the page tells the browser not to, it would also see this site's name (in the Origin header) and the address of the page (in the Referer header). The options paper, section 2, sets this out. This page will say which service it is, quote its terms, and list the request on <a href="/how-to-check/">How to check</a>.</p>
+<p>If a lookup is switched on later, your browser would connect to the chosen service. That service would see your IP address and your browser's user agent. Unless the page tells the browser not to, it would also see this site's name (in the Origin and Referer headers; browsers by default send only the site, not the full page address, to another site). The options paper, section 2, sets this out. This page will say which service it is, quote its terms, and list the request on <a href="/how-to-check/">How to check</a>.</p>
 </main>
 <!--#foot-->
 </body>

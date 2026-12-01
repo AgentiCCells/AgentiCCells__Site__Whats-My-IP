@@ -22,6 +22,7 @@ for i in 1 2 3 4 5; do
   node scripts/leak-scan.mjs >/dev/null
   node scripts/check-commits.mjs origin/dev HEAD >/dev/null
   bash scripts/run-from-base.sh origin/dev HEAD >/dev/null
+  node scripts/privacy-gate.mjs --out "$(mktemp)" >/dev/null
   if git -c push.negotiate=true push -q origin HEAD:dev; then echo "released $(git rev-parse --short HEAD) to dev"; exit 0; fi
   sleep $((i * 3))
 done

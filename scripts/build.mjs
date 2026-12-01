@@ -53,7 +53,7 @@ const blocks = {
   timeline: () => {
     const log = tryGit('log', '--date=format-local:%Y-%m-%d %H:%M', '--format=%h%x09%ad%x09%H%x09%(trailers:key=Agent,valueonly,separator=%x2C)%x09%s', '-n', '200');
     if (!log.trim()) return '<p>No history available in this build.</p>';
-    const sig = full => /\ngpgsig /.test(tryGit('cat-file', 'commit', full)) ? 'signed (verified by check-signatures in release and CI)' : 'unsigned';
+    const sig = full => /\ngpgsig /.test(tryGit('cat-file', 'commit', full)) ? 'signed (signatures checked in release and CI from v0.1.3 on)' : 'unsigned';
     return '<table><tr><th>Commit</th><th>Date (UTC)</th><th>Signature</th><th>Agent</th><th>Subject</th></tr>' + log.trim().split('\n').map(l => {
       const [h, d, g, a, s] = l.split('\t');
       return `<tr><td><a href="https://github.com/AgentiCCells/AgentiCCells__Site__Whats-My-IP/commit/${esc(h)}"><code>${esc(h)}</code></a></td><td>${esc(d)}</td><td>${sig(g)}</td><td>${esc(a || 'none')}</td><td>${esc(s)}</td></tr>`;
