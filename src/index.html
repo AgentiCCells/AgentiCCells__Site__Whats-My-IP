@@ -5,13 +5,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What's my IP</title>
 <meta name="description" content="Your public IP address and network, with nothing else: no tracking, no ads, no cookies, and a plain account of how it is found.">
-<style>body{margin:0;font:18px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:#fbf7f0;color:#222}main{max-width:40rem;margin:0 auto;padding:3rem 1rem}h1{font-size:2rem;line-height:1.2}.muted{color:#666;font-size:.9rem}@media(prefers-color-scheme:dark){body{background:#17140f;color:#eee}.muted{color:#aaa}}</style>
+<!--#head-->
 </head>
 <body>
+<!--#nav-->
 <main>
 <h1>What's my IP</h1>
-<p>Your public IP address and network, with nothing else: no tracking, no ads, no cookies, and a plain account of how it is found.</p>
-<p class="muted">Version __VERSION__ · Made by the <a href="https://github.com/AgentiCCells/AgentiCCells__Site__Factory">AgentiCCells site factory</a> · Code Apache-2.0, text CC BY 4.0.</p>
+<p>Your public IP address is the address the rest of the internet sees when your device connects. Your network or provider is the organisation that holds that address.</p>
+
+<div class="card">
+<p class="status warn">This page cannot show your IP yet.</p>
+<p>A page like this one is a set of files. Your browser does not tell a page its own public address, so the page has to ask a server that sees your connection and echoes the address back. We have not switched that on: no outside service will be called until Dinis Cruz, who runs this project, has chosen one and approved it. The options are written up in the open in <a href="https://github.com/AgentiCCells/AgentiCCells__Site__Whats-My-IP/blob/dev/docs/ip-lookup-options.md">docs/ip-lookup-options.md</a>.</p>
+</div>
+
+<h2>Find it yourself now</h2>
+<p>From a terminal, any of these prints the address your connection comes from. Each sends a request to the named service, which sees your IP when you connect.</p>
+<pre>curl https://api.ipify.org          # ipify, IP only
+curl https://ipinfo.io/json         # ipinfo, IP and network (org, ASN)
+curl https://1.1.1.1/cdn-cgi/trace  # Cloudflare, look for the ip= line</pre>
+<p>Your router's admin page usually shows the same address as its "WAN" or "internet" address, unless your provider puts you behind a shared address (carrier-grade NAT, see <a href="/how-it-works/">How it works</a>).</p>
+
+<h2>What this page does not do</h2>
+<p>No tracking, no analytics, no cookies, no ads and no third-party scripts. Loading this page asks this site for its own files and nothing else. You can check that in your browser's developer tools, and we publish what we saw on <a href="/how-to-check/">How to check</a>.</p>
 </main>
+<!--#foot-->
 </body>
 </html>

@@ -1,0 +1,21 @@
+{
+  "schema": "team/keys.json v1 (conductor.my-browser@, 2026-12-01)",
+  "note": "Public keys only. A commit is checked against the active keys in its first parent copy of this file. An earlier entry for a role becomes superseded when a new session takes ownership.",
+  "keys": [
+    {
+      "role": "conductor.my-browser@AgentiCCells.dinis",
+      "status": "active",
+      "since": "2026-12-01T03:04:38Z",
+      "session": "https://claude.ai/code/session_01Kw9UwF5EYpm9srh5fjd9qb",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA49NXGJoul85NcgTm55ym\n5A16Ijp6BavfH2jx17d1eKHu1Sp+YXwlc3TPeg1gaodLy3xEOW3BZ4MpfbS4kPDn\nppu6F/0mSz6KQS5mX1KFUrcA7ah1a513vqzaolZB+p8NfzYTB8x4vDII9nFcvn/l\nUlWnirrCwnJsbUG6e8ZIsep7CEpxQS12h0tIaTFPuug2OarZ6GaURA1IYJ30z+E5\nNIqDfkhbjCWo2kisvCBVTMsJCDSxECYObFj6PzyrADMod45UPYbqo/T73PPu73Rq\ngN3tuT7BhcFoDD6X7Wg8beD0rWMxPCD8k1/1U+m5r5m15qycoQu1t0cTCj69RmJt\nI4bqyfcGZTuBQIFt71txmOMeYdeiUURbd4CnNvpBBl4cPExN9yuv03aDKOn7pHkm\nSu6al3qOLMWB8b8x0AvIkZiD2qCTwWhDISEE64R9LHca/Nuf8rETQUWursJEx3dL\n6ry7WJ3t1TKqKKLejtLkWkVEppCnSRXKcVUhi5MAra4tA4jG3hxGTiZCpa5CzPAf\nLOfY2jRiqF5VY80jTyx5T2sWDu8RTe6jjIfRobttudl6wooSTCpwMVxadSXZPEKk\nrzMfy99zXWe+pT7ZKsMWaZj77qaVCfVUi+7R9GbAHDjkvpFlOV/x/xiOQtvtiddo\nSjAcCSuyQXK3xn6wb7OBnusCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEgBT0DTQh5Tdp0HdM4eTbhlZ6dIFE\n+MkLTsU0OrrsDhVzkP3DNlD2vNLWiyEpVrSYa7EJVL2+m4QwG4rfPqowJg==\n-----END PUBLIC KEY-----\n",
+        "label": "conductor.my-browser@AgentiCCells.dinis",
+        "fingerprint": "sha256:3f430ce9f54ff57f",
+        "signing_fingerprint": "sha256:0a92b162718dbdcc"
+      },
+      "signing_key_use": "bundle.sign is the SSH commit-signing key (ECDSA P-256), converted with ssh-keygen -i -m PKCS8"
+    }
+  ]
+}

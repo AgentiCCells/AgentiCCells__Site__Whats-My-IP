@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it works</title>
+<meta name="description" content="How your public IP address and your network are found, and why a static page cannot see them on its own.">
+<!--#head-->
+</head>
+<body>
+<!--#nav-->
+<main>
+<h1>How it works</h1>
+
+<h2>Your address at home is not your public address</h2>
+<p>Most home and office networks give devices private addresses, such as 192.168.x.x or 10.x.x.x. These ranges are reserved for private networks and are not routed on the public internet.</p>
+<p class="src">Source: RFC 1918, Address Allocation for Private Internets, sections 3 and 5. <a href="https://www.rfc-editor.org/rfc/rfc1918">rfc-editor.org/rfc/rfc1918</a></p>
+<p>Your router translates between the private addresses and one public address (network address translation). Some providers add a second layer and share one public address between many customers; for that they use the range 100.64.0.0/10.</p>
+<p class="src">Source: RFC 6598, IANA-Reserved IPv4 Prefix for Shared Address Space, section 7. <a href="https://www.rfc-editor.org/rfc/rfc6598">rfc-editor.org/rfc/rfc6598</a></p>
+
+<h2>Only a server can see it</h2>
+<p>When your browser connects to a server, the server sees the address the connection arrives from. That is your public address (or your provider's shared one, or a VPN's). The page itself runs inside your browser and has no standard way to read that address. So to show it, a page must ask a server that reads it and sends it back.</p>
+<p>This site is served as static files by GitHub Pages, which does not run code per request, so it cannot echo the address itself. The choice between a public echo service and our own small endpoint is set out in <a href="https://github.com/AgentiCCells/AgentiCCells__Site__Whats-My-IP/blob/dev/docs/ip-lookup-options.md">the options paper</a> and waits for a decision.</p>
+
+<h2>Your network or provider</h2>
+<p>Blocks of addresses are handed out by five regional internet registries (AFRINIC, APNIC, ARIN, LACNIC and RIPE NCC) to providers and other organisations. Networks that route traffic on the internet are identified by an autonomous system number (ASN). Looking up which ASN announces your address, and who holds it, names your provider.</p>
+<p class="src">Sources: RFC 7020, The Internet Numbers Registry System. <a href="https://www.rfc-editor.org/rfc/rfc7020">rfc-editor.org/rfc/rfc7020</a>. RFC 1930, Guidelines for creation, selection, and registration of an Autonomous System. <a href="https://www.rfc-editor.org/rfc/rfc1930">rfc-editor.org/rfc/rfc1930</a></p>
+
+<h2>What a lookup would send</h2>
+<p>If a lookup is switched on later, your browser would connect to the chosen service. That service would see your IP address, your browser's user agent, and the address of this page (in the Origin header). This page will say which service it is, quote its terms, and list the request on <a href="/how-to-check/">How to check</a>.</p>
+</main>
+<!--#foot-->
+</body>
+</html>

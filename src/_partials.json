@@ -1,0 +1,5 @@
+{
+  "origin": "https://whats-my-ip.agenticcells.site",
+  "nav": "<header><strong><a href=\"/\">What's my IP</a></strong><a href=\"/how-it-works/\">How it works</a><a href=\"/how-to-check/\">How to check</a><a href=\"/behind-the-scenes/\">Behind the scenes</a></header>",
+  "foot": "<footer><p>No tracking, no analytics, no cookies, no ads and no third-party scripts. This page makes no request to anyone but this site; the <a href=\"/how-to-check/\">request list</a> shows it.</p><p>Version __VERSION__ · Made by the AgentiCCells team, instructed by Dinis Cruz · <a href=\"https://github.com/AgentiCCells/AgentiCCells__Site__Whats-My-IP\">Source</a> · Code Apache-2.0, text CC BY 4.0.</p></footer>"
+}

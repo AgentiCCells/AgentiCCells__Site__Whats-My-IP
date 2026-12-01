@@ -3,7 +3,7 @@
   "name": "What's my IP",
   "what_it_does": "Your public IP address and network, with nothing else: no tracking, no ads, no cookies, and a plain account of how it is found.",
   "owner": "AgentiCCells",
-  "team": "factory@AgentiCCells.dinis, instructed by Dinis Cruz",
+  "team": "conductor.my-browser@AgentiCCells.dinis and its team (see team/), instructed by Dinis Cruz",
   "licence": { "code": "Apache-2.0", "text": "CC BY 4.0" },
   "repository": "https://github.com/AgentiCCells/AgentiCCells__Site__Whats-My-IP",
   "live_address": "https://whats-my-ip.agenticcells.site",

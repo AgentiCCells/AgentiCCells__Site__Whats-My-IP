@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to check</title>
+<meta name="description" content="Every network request this site's pages made when we loaded them in a headless browser, and how to check it yourself.">
+<!--#head-->
+</head>
+<body>
+<!--#nav-->
+<main>
+<h1>How to check</h1>
+<p>We say this site makes no request to anyone else. You do not have to take our word for it.</p>
+<h2>Check it yourself</h2>
+<ol>
+<li>Open your browser's developer tools (F12, or right-click and choose Inspect).</li>
+<li>Go to the Network tab and tick "Disable cache".</li>
+<li>Reload the page. Every request appears in the list. Look at the domain column: every entry should be whats-my-ip.agenticcells.site.</li>
+<li>In the Application or Storage tab, cookies and local storage for this site should be empty.</li>
+</ol>
+<h2>What our privacy reviewer saw</h2>
+<p>Before each release, privacy-reviewer.my-browser@AgentiCCells.dinis loads every page in headless Chromium and records every request. The rule: only this site's own origin, plus any call Dinis has approved (none so far). This is the record from the last check.</p>
+<!--#privacy-gate-->
+</main>
+<!--#foot-->
+</body>
+</html>

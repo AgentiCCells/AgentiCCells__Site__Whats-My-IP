@@ -1,0 +1,96 @@
+{
+  "by": "privacy-reviewer.my-browser@AgentiCCells.dinis",
+  "checked_at": "2026-12-01 03:07 UTC",
+  "browser": "headless Chromium 157.0.8103.78",
+  "base": "the built site served from a local test server (same-origin URLs shown as paths)",
+  "allowed": [
+    "this site (same origin)"
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "/",
+          "type": "document",
+          "status": 200,
+          "allowed": true
+        },
+        {
+          "method": "GET",
+          "url": "/style.css",
+          "type": "stylesheet",
+          "status": 200,
+          "allowed": true
+        }
+      ],
+      "cookies": 0,
+      "storage_keys": 0
+    },
+    {
+      "path": "/behind-the-scenes/",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "/behind-the-scenes/",
+          "type": "document",
+          "status": 200,
+          "allowed": true
+        },
+        {
+          "method": "GET",
+          "url": "/style.css",
+          "type": "stylesheet",
+          "status": 200,
+          "allowed": true
+        }
+      ],
+      "cookies": 0,
+      "storage_keys": 0
+    },
+    {
+      "path": "/how-it-works/",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "/how-it-works/",
+          "type": "document",
+          "status": 200,
+          "allowed": true
+        },
+        {
+          "method": "GET",
+          "url": "/style.css",
+          "type": "stylesheet",
+          "status": 200,
+          "allowed": true
+        }
+      ],
+      "cookies": 0,
+      "storage_keys": 0
+    },
+    {
+      "path": "/how-to-check/",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "/how-to-check/",
+          "type": "document",
+          "status": 200,
+          "allowed": true
+        },
+        {
+          "method": "GET",
+          "url": "/style.css",
+          "type": "stylesheet",
+          "status": 200,
+          "allowed": true
+        }
+      ],
+      "cookies": 0,
+      "storage_keys": 0
+    }
+  ],
+  "pass": true
+}
