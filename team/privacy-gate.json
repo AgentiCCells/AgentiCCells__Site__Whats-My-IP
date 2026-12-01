@@ -1,10 +1,10 @@
 {
   "by": "privacy-reviewer.my-browser@AgentiCCells.dinis",
-  "checked_at": "2026-12-01 03:07 UTC",
+  "checked_at": "2026-12-01 03:10 UTC",
   "browser": "headless Chromium 157.0.8103.78",
-  "base": "the built site served from a local test server (same-origin URLs shown as paths)",
+  "base": "https://whats-my-ip.agenticcells.site",
   "allowed": [
-    "this site (same origin)"
+    "https://whats-my-ip.agenticcells.site"
   ],
   "pages": [
     {
@@ -12,14 +12,14 @@
       "requests": [
         {
           "method": "GET",
-          "url": "/",
+          "url": "https://whats-my-ip.agenticcells.site/",
           "type": "document",
           "status": 200,
           "allowed": true
         },
         {
           "method": "GET",
-          "url": "/style.css",
+          "url": "https://whats-my-ip.agenticcells.site/style.css",
           "type": "stylesheet",
           "status": 200,
           "allowed": true
@@ -33,14 +33,14 @@
       "requests": [
         {
           "method": "GET",
-          "url": "/behind-the-scenes/",
+          "url": "https://whats-my-ip.agenticcells.site/behind-the-scenes/",
           "type": "document",
           "status": 200,
           "allowed": true
         },
         {
           "method": "GET",
-          "url": "/style.css",
+          "url": "https://whats-my-ip.agenticcells.site/style.css",
           "type": "stylesheet",
           "status": 200,
           "allowed": true
@@ -54,14 +54,14 @@
       "requests": [
         {
           "method": "GET",
-          "url": "/how-it-works/",
+          "url": "https://whats-my-ip.agenticcells.site/how-it-works/",
           "type": "document",
           "status": 200,
           "allowed": true
         },
         {
           "method": "GET",
-          "url": "/style.css",
+          "url": "https://whats-my-ip.agenticcells.site/style.css",
           "type": "stylesheet",
           "status": 200,
           "allowed": true
@@ -75,14 +75,14 @@
       "requests": [
         {
           "method": "GET",
-          "url": "/how-to-check/",
+          "url": "https://whats-my-ip.agenticcells.site/how-to-check/",
           "type": "document",
           "status": 200,
           "allowed": true
         },
         {
           "method": "GET",
-          "url": "/style.css",
+          "url": "https://whats-my-ip.agenticcells.site/style.css",
           "type": "stylesheet",
           "status": 200,
           "allowed": true

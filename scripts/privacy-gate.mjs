@@ -2,7 +2,7 @@
 // Loads every page of _site/ (or of a live origin given with --live <origin>) in headless Chromium
 // and records every network request, cookie and storage key. The only requests allowed are to the
 // page's own origin plus origins Dinis has approved (APPROVED below; none yet).
-// Writes team/privacy-gate.json and exits 1 if any request goes elsewhere or anything is stored.
+// Writes team/privacy-gate.json (or the file given with --out) and exits 1 if any request goes elsewhere or anything is stored.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, existsSync, statSync, readdirSync } from 'node:fs';
@@ -11,6 +11,8 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const APPROVED = []; // origins approved by Dinis, each with the date and quote of the approval
 const liveIdx = process.argv.indexOf('--live');
 const live = liveIdx > 0 ? process.argv[liveIdx + 1] : null;
+const outIdx = process.argv.indexOf('--out');
+const out = outIdx > 0 ? process.argv[outIdx + 1] : 'team/privacy-gate.json';
 const walk = d => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const pages = walk('_site').filter(f => f.endsWith('index.html')).map(f => '/' + f.slice(6).replace(/index\.html$/, '')).sort();
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.json': 'application/json' };
@@ -53,7 +55,7 @@ for (const path of pages) {
 }
 await browser.close();
 if (server) server.close();
-writeFileSync('team/privacy-gate.json', JSON.stringify(result, null, 2) + '\n');
+writeFileSync(out, JSON.stringify(result, null, 2) + '\n');
 for (const p of result.pages) console.log(`${p.path}: ${p.requests.length} request(s), ${p.requests.filter(r => !r.allowed).length} not allowed, ${p.cookies} cookies, ${p.storage_keys} storage keys`);
 if (!result.pass) { console.error('FAILED: a request left the allowed origins, or something was stored'); process.exit(1); }
 console.log('OK (privacy gate)');

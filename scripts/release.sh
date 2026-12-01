@@ -12,6 +12,7 @@ node scripts/validate.mjs
 node scripts/leak-scan.mjs
 node scripts/check-commits.mjs origin/dev HEAD
 bash scripts/run-from-base.sh origin/dev HEAD
+node scripts/privacy-gate.mjs --out "$(mktemp)"
 for i in 1 2 3 4 5; do
   git fetch -q origin dev
   git rebase -q origin/dev

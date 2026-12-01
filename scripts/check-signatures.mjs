@@ -7,8 +7,10 @@
 //   - no commit is exempted by name (there is no exemption list);
 //   - a shallow clone is refused (a first parent could be missing);
 //   - the caller runs this file from the base copy (see scripts/run-from-base.sh).
-// A commit whose first parent has no team/keys.json can only be checked against the keys it
-// adds itself (the hand-over to signed commits). That case is printed, never silent.
+// A commit whose first parent has no team/keys.json fails, and so does a root commit: there is
+// no self-keyed bootstrap (reviewer finding 1, round 1). The one commit that introduced the keys,
+// 3408026, lies before every range checked from release v0.1.2 on, so it is never in a range.
+// The base must be an ancestor of the head (no unrelated or rewritten history).
 // Usage: node check-signatures.mjs <base> <head>     checks base..head (all commits, merges too)
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
@@ -16,11 +18,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const git = (...a) => execFileSync('git', a, { encoding: 'utf8', maxBuffer: 1 << 28 });
-const tryGit = (...a) => { try { return git(...a); } catch { return null; } };
+const tryGit = (...a) => { try { return execFileSync('git', a, { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
 const [base, head = 'HEAD'] = process.argv.slice(2);
 if (!base) { console.error('usage: check-signatures.mjs <base> <head>'); process.exit(1); }
 if (git('rev-parse', '--is-shallow-repository').trim() !== 'false') { console.error('FAILED: shallow clone; fetch full history (fetch-depth: 0)'); process.exit(1); }
 for (const r of [base, head]) if (!tryGit('rev-parse', '--verify', '--quiet', `${r}^{commit}`)) { console.error(`FAILED: unknown commit ${r}`); process.exit(1); }
+if (tryGit('merge-base', '--is-ancestor', base, head) === null) { console.error(`FAILED: ${base} is not an ancestor of ${head} (unrelated or rewritten history)`); process.exit(1); }
 
 const commits = git('rev-list', '--reverse', `${base}..${head}`).split('\n').filter(Boolean);
 const tmp = mkdtempSync(join(tmpdir(), 'sigcheck-'));
@@ -66,8 +69,8 @@ for (const c of commits) {
   if (!sessions.length) errors.push(`${tag}: no Claude-Session: trailer`);
   const parent = tryGit('rev-parse', '--verify', '--quiet', `${c}^1`);
   let keys = parent ? keysAt(parent.trim()) : null;
-  if (keys === null) { keys = keysAt(c); notes.push(`${tag}: first parent has no team/keys.json; checked against the keys this commit adds`); }
-  if (keys === null) { errors.push(`${tag}: no team/keys.json in its first parent or itself`); continue; }
+  if (!parent) { errors.push(`${tag}: root commit (no first parent to take keys from)`); continue; }
+  if (keys === null) { errors.push(`${tag}: its first parent has no team/keys.json`); continue; }
   if (keys.error) { errors.push(`${tag}: team/keys.json is not JSON (${keys.error})`); continue; }
   const mine = keys.filter((k) => k.role.toLowerCase() === agents[0].toLowerCase());
   if (!mine.length) { errors.push(`${tag}: no active key for ${agents[0]} in its first parent's team/keys.json`); continue; }

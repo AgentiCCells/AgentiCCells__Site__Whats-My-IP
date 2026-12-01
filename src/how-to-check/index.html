@@ -20,7 +20,7 @@
 <li>In the Application or Storage tab, cookies and local storage for this site should be empty.</li>
 </ol>
 <h2>What our privacy reviewer saw</h2>
-<p>Before each release, privacy-reviewer.my-browser@AgentiCCells.dinis loads every page in headless Chromium and records every request. The rule: only this site's own origin, plus any call Dinis has approved (none so far). This is the record from the last check.</p>
+<p>The release script and the deploy workflow load every page in headless Chromium and record every request; the release stops if any request goes anywhere but this site, or if anything is stored. The rule: only this site's own origin, plus any call Dinis has approved (none so far). Below is the last run that privacy-reviewer.my-browser@AgentiCCells.dinis recorded against the live site.</p>
 <!--#privacy-gate-->
 </main>
 <!--#foot-->

@@ -21,8 +21,9 @@
 <h2>Find it yourself now</h2>
 <p>From a terminal, any of these prints the address your connection comes from. Each sends a request to the named service, which sees your IP when you connect.</p>
 <pre>curl https://api.ipify.org          # ipify, IP only
-curl https://ipinfo.io/json         # ipinfo, IP and network (org, ASN)
-curl https://1.1.1.1/cdn-cgi/trace  # Cloudflare, look for the ip= line</pre>
+curl https://ipinfo.io/json         # ipinfo, IP, network (org, ASN) and approximate location
+curl https://one.one.one.one/cdn-cgi/trace  # Cloudflare, look for the ip= line</pre>
+<p class="src">These commands are given as examples and have not been tested from every network. ipify, ipinfo and Cloudflare are named only so you can find your address now; their terms are quoted in the options paper.</p>
 <p>Your router's admin page usually shows the same address as its "WAN" or "internet" address, unless your provider puts you behind a shared address (carrier-grade NAT, see <a href="/how-it-works/">How it works</a>).</p>
 
 <h2>What this page does not do</h2>
